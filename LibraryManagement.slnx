@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/LibraryManagementApi/">
+    <Project Path="LibraryManagementApi/CodeL3/CodeL3.csproj" />
+    <Project Path="LibraryManagementApi/LibraryManagementApi/LibraryManagementApi.csproj" />
+  </Folder>
+  <Project Path="LibraryManagementApiEF/LibraryManagementApiEF.csproj" />
+  <Project Path="LibraryManagementApp/LibraryManagementApp.csproj" />
+</Solution>
