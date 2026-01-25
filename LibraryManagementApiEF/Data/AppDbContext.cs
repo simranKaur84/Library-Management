@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+
 public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options)
@@ -16,7 +17,6 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<Book>()
         .WithMany(b => b.Author)
-        .WithMany(a => a.Books)
         .HasForeignKey(b => b.AuthorId)
         .OnDelete(DeleteBehavior.Restrict);
     }

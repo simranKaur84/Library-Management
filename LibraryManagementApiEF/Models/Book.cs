@@ -2,16 +2,10 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 public class Book
 {
-    [Required]
     public int Id { get; set; }
+    
     [Required]
     public string Title { get; set; }
-
-    //Foreign Key
-    [Required]
-    public int AuthorId { get; set; }
-    [ForeignKey(nameof(AuthorId))]
-    public Author Author { get; set; }
 
     [Required]
     public string ISBN { get; set; }
@@ -20,6 +14,7 @@ public class Book
     public int NumberOfCopies { get; set; }
     public string? Edition { get; set; }
     public bool IsAvailableForBorrowing => NumberOfCopies > 0;
+    public ICollection<BookAuthor> MyProperty { get; set; }
 
     public string getBorrowingStatus()
     {
