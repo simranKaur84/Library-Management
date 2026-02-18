@@ -1,97 +1,98 @@
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/appsettings.Development.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/appsettings.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.staticwebassets.runtime.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.staticwebassets.endpoints.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.deps.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.runtimeconfig.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.dll
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.pdb
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/rpswa.dswa.cache.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.GeneratedMSBuildEditorConfig.editorconfig
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.AssemblyInfoInputs.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.AssemblyInfo.cs
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.csproj.CoreCompileInputs.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.MvcApplicationPartsAssemblyInfo.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.RazorAssemblyInfo.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.RazorAssemblyInfo.cs
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/rjimswa.dswa.cache.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/bundle/LibraryManagementApp.styles.css
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/projectbundle/LibraryManagementApp.bundle.scp.css
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kktkssz7a2-{0}-lugek5hnai-lugek5hnai.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/5ka5xadxyk-{0}-61n19gt1b8-61n19gt1b8.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/akt0j7iamk-{0}-fr7q2aak1r-fr7q2aak1r.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qpqbfsqvaw-{0}-bqjiyaj88i-bqjiyaj88i.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/mdl0nptcll-{0}-c2jlpeoesf-c2jlpeoesf.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/6nrcdyyoa4-{0}-erw9l3u2r3-erw9l3u2r3.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dnsngjm89h-{0}-aexeepp0ev-aexeepp0ev.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2ozah93l5s-{0}-d7shbmvgxk-d7shbmvgxk.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/18sdq063yl-{0}-ausgxo2sd3-ausgxo2sd3.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kfv0ec9w4i-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/f1hhm215ie-{0}-cosvhxvwiu-cosvhxvwiu.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/nrnga44jsf-{0}-ub07r2b239-ub07r2b239.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/lpukgsqbue-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/lbd5cyd7jy-{0}-b7pk76d08c-b7pk76d08c.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jtcgp8555z-{0}-fsbi9cje9m-fsbi9cje9m.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/8iawb20gd8-{0}-rzd6atqjts-rzd6atqjts.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/vpg0hpznq1-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dwaktm7jes-{0}-dxx9fxp4il-dxx9fxp4il.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/e5odsq0rih-{0}-jd9uben2k1-jd9uben2k1.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dey0unybv3-{0}-khv3u5hwcm-khv3u5hwcm.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/8qzzi5z5i6-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/n2vhvk6q02-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/vx8no4yrxu-{0}-c2oey78nd0-c2oey78nd0.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ct2l9vrpey-{0}-tdbxkamptv-tdbxkamptv.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/xabs0o0126-{0}-j5mq2jizvt-j5mq2jizvt.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rzwgf8axeh-{0}-06098lyss8-06098lyss8.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kg7xyhanrg-{0}-nvvlpmu67g-nvvlpmu67g.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/mkav0levxy-{0}-s35ty4nyc5-s35ty4nyc5.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/4moqa3ze7s-{0}-pj5nd1wqec-pj5nd1wqec.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/r0gu8zcvng-{0}-46ein0sx1k-46ein0sx1k.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/yyn9lwcc1i-{0}-v0zj4ognzu-v0zj4ognzu.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jc2d48povw-{0}-37tfw0ft22-37tfw0ft22.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/haonbq8wni-{0}-hrwsygsryq-hrwsygsryq.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/x6a0imyov9-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/67fkrs1b3e-{0}-ft3s53vfgj-ft3s53vfgj.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/cjtdi01s6l-{0}-6cfz1n2cew-6cfz1n2cew.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/3nebpc6o73-{0}-6pdc2jztkx-6pdc2jztkx.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kmd4w4z07q-{0}-493y06b0oq-493y06b0oq.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/unveair98o-{0}-iovd86k7lj-iovd86k7lj.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/pevo4vos65-{0}-vr1egmr9el-vr1egmr9el.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/hjggi6822z-{0}-kbrnm935zg-kbrnm935zg.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/cudnv2pink-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ljf6uk9au1-{0}-y7v9cxd14o-y7v9cxd14o.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rg2cj69ow6-{0}-notf2xhcfb-notf2xhcfb.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/45t0gmzm0n-{0}-h1s4sie4z3-h1s4sie4z3.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/4lie69gniq-{0}-63fj8s7r0e-63fj8s7r0e.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/sgryxkrf5b-{0}-0j3bgjxly4-0j3bgjxly4.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2i87ppx8fp-{0}-47otxtyo56-47otxtyo56.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/tprjjsvps1-{0}-4v8eqarkd7-4v8eqarkd7.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qltuqkk0x1-{0}-l3n5xuwxn8-l3n5xuwxn8.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2hji6hyaql-{0}-ilo7uva0vt-ilo7uva0vt.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/nbxlc7dce4-{0}-qlccset4i1-qlccset4i1.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/0xsabcza3h-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/zv16ndd21g-{0}-ag7o75518u-ag7o75518u.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ci8ysxx9hu-{0}-xzw0cte36n-xzw0cte36n.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jz2nhka5re-{0}-0i3buxo5is-0i3buxo5is.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/1fmbslo1xs-{0}-o1o13a6vjx-o1o13a6vjx.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/osfodm5xyg-{0}-ttgo8qnofa-ttgo8qnofa.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/7ejlq6q8l1-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/v31l5rfz94-{0}-muycvpuwrr-muycvpuwrr.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/9ethlr0bj0-{0}-87fc7y1x7t-87fc7y1x7t.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rwo9hg6phr-{0}-jfsiqqwiad-jfsiqqwiad.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/xmv7a4xkfy-{0}-wl9lfhcgu0-wl9lfhcgu0.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qivtd82u0g-{0}-wl9lfhcgu0-wl9lfhcgu0.gz
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.json.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.development.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.endpoints.json
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/swae.build.ex.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.dll
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/refint/LibraryManagementApp.dll
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.pdb
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.genruntimeconfig.cache
-/Users/gursimrankaur/Library/Mobile Documents/com~apple~CloudDocs/Library Management/LibraryManagementApp/obj/Debug/net10.0/ref/LibraryManagementApp.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.AssemblyInfoInputs.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.AssemblyInfo.cs
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.csproj.CoreCompileInputs.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.MvcApplicationPartsAssemblyInfo.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.RazorAssemblyInfo.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.RazorAssemblyInfo.cs
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.sourcelink.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/appsettings.Development.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/appsettings.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.staticwebassets.runtime.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.staticwebassets.endpoints.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.deps.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.runtimeconfig.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/bin/Debug/net10.0/LibraryManagementApp.pdb
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/rjimswa.dswa.cache.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/bundle/LibraryManagementApp.styles.css
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/scopedcss/projectbundle/LibraryManagementApp.bundle.scp.css
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kktkssz7a2-{0}-lugek5hnai-lugek5hnai.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/5ka5xadxyk-{0}-61n19gt1b8-61n19gt1b8.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/akt0j7iamk-{0}-fr7q2aak1r-fr7q2aak1r.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qpqbfsqvaw-{0}-bqjiyaj88i-bqjiyaj88i.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/mdl0nptcll-{0}-c2jlpeoesf-c2jlpeoesf.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/6nrcdyyoa4-{0}-erw9l3u2r3-erw9l3u2r3.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dnsngjm89h-{0}-aexeepp0ev-aexeepp0ev.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2ozah93l5s-{0}-d7shbmvgxk-d7shbmvgxk.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/18sdq063yl-{0}-ausgxo2sd3-ausgxo2sd3.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kfv0ec9w4i-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/f1hhm215ie-{0}-cosvhxvwiu-cosvhxvwiu.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/nrnga44jsf-{0}-ub07r2b239-ub07r2b239.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/lpukgsqbue-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/lbd5cyd7jy-{0}-b7pk76d08c-b7pk76d08c.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jtcgp8555z-{0}-fsbi9cje9m-fsbi9cje9m.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/8iawb20gd8-{0}-rzd6atqjts-rzd6atqjts.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/vpg0hpznq1-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dwaktm7jes-{0}-dxx9fxp4il-dxx9fxp4il.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/e5odsq0rih-{0}-jd9uben2k1-jd9uben2k1.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/dey0unybv3-{0}-khv3u5hwcm-khv3u5hwcm.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/8qzzi5z5i6-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/n2vhvk6q02-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/vx8no4yrxu-{0}-c2oey78nd0-c2oey78nd0.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ct2l9vrpey-{0}-tdbxkamptv-tdbxkamptv.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/xabs0o0126-{0}-j5mq2jizvt-j5mq2jizvt.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rzwgf8axeh-{0}-06098lyss8-06098lyss8.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kg7xyhanrg-{0}-nvvlpmu67g-nvvlpmu67g.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/mkav0levxy-{0}-s35ty4nyc5-s35ty4nyc5.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/4moqa3ze7s-{0}-pj5nd1wqec-pj5nd1wqec.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/r0gu8zcvng-{0}-46ein0sx1k-46ein0sx1k.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/yyn9lwcc1i-{0}-v0zj4ognzu-v0zj4ognzu.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jc2d48povw-{0}-37tfw0ft22-37tfw0ft22.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/haonbq8wni-{0}-hrwsygsryq-hrwsygsryq.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/x6a0imyov9-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/67fkrs1b3e-{0}-ft3s53vfgj-ft3s53vfgj.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/cjtdi01s6l-{0}-6cfz1n2cew-6cfz1n2cew.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/3nebpc6o73-{0}-6pdc2jztkx-6pdc2jztkx.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/kmd4w4z07q-{0}-493y06b0oq-493y06b0oq.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/unveair98o-{0}-iovd86k7lj-iovd86k7lj.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/pevo4vos65-{0}-vr1egmr9el-vr1egmr9el.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/hjggi6822z-{0}-kbrnm935zg-kbrnm935zg.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/cudnv2pink-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ljf6uk9au1-{0}-y7v9cxd14o-y7v9cxd14o.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rg2cj69ow6-{0}-notf2xhcfb-notf2xhcfb.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/45t0gmzm0n-{0}-h1s4sie4z3-h1s4sie4z3.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/4lie69gniq-{0}-63fj8s7r0e-63fj8s7r0e.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/sgryxkrf5b-{0}-0j3bgjxly4-0j3bgjxly4.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2i87ppx8fp-{0}-47otxtyo56-47otxtyo56.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/tprjjsvps1-{0}-4v8eqarkd7-4v8eqarkd7.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qltuqkk0x1-{0}-l3n5xuwxn8-l3n5xuwxn8.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/2hji6hyaql-{0}-ilo7uva0vt-ilo7uva0vt.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/nbxlc7dce4-{0}-qlccset4i1-qlccset4i1.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/0xsabcza3h-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/zv16ndd21g-{0}-ag7o75518u-ag7o75518u.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/ci8ysxx9hu-{0}-xzw0cte36n-xzw0cte36n.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/jz2nhka5re-{0}-0i3buxo5is-0i3buxo5is.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/1fmbslo1xs-{0}-o1o13a6vjx-o1o13a6vjx.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/osfodm5xyg-{0}-ttgo8qnofa-ttgo8qnofa.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/7ejlq6q8l1-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/v31l5rfz94-{0}-muycvpuwrr-muycvpuwrr.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/9ethlr0bj0-{0}-87fc7y1x7t-87fc7y1x7t.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/rwo9hg6phr-{0}-jfsiqqwiad-jfsiqqwiad.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/xmv7a4xkfy-{0}-wl9lfhcgu0-wl9lfhcgu0.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/compressed/qivtd82u0g-{0}-wl9lfhcgu0-wl9lfhcgu0.gz
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.json.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.development.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/staticwebassets.build.endpoints.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/swae.build.ex.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/refint/LibraryManagementApp.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.pdb
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/LibraryManagementApp.genruntimeconfig.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApp/obj/Debug/net10.0/ref/LibraryManagementApp.dll

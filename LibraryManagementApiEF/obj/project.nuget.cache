@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "c2rJGC2B3sg=",
+  "dgSpecHash": "aTCkdYETHgM=",
   "success": true,
-  "projectFilePath": "/Users/gursimrankaur/Library Management/LibraryManagementApiEF/LibraryManagementApiEF.csproj",
+  "projectFilePath": "/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/LibraryManagementApiEF.csproj",
   "expectedPackageFiles": [
     "/Users/gursimrankaur/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/Users/gursimrankaur/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

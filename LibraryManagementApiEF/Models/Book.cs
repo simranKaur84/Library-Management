@@ -14,7 +14,7 @@ public class Book
     public int NumberOfCopies { get; set; }
     public string? Edition { get; set; }
     public bool IsAvailableForBorrowing => NumberOfCopies > 0;
-    public ICollection<BookAuthor> MyProperty { get; set; }
+    public ICollection<Author>? Authors { get; set; }
 
     public string getBorrowingStatus()
     {
