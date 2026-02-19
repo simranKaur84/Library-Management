@@ -14,11 +14,10 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
         modelBuilder.Entity<Book>()
-        .WithMany(b => b.Author)
-        .HasForeignKey(b => b.AuthorId)
-        .OnDelete(DeleteBehavior.Restrict);
+        .HasMany(b => b.Authors)
+        .WithMany(a => a.Books)
+        .UsingEntity(j => j.ToTable("BookAuthors"));
     }
 }
 

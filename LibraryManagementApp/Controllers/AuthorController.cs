@@ -16,7 +16,7 @@ public class AuthorController : Controller
 
     public IActionResult AuthorView()
     {
-        _authorService.doSomething();
+        
         return View();
     }
 }

@@ -1,0 +1,62 @@
+@model IEnumerable<LibraryManagementApp.Dtos.Author.AuthorDto>
+
+@{
+    ViewData["Title"] = "Authors";
+    var q = Context.Request.Query["q"].ToString();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Authors</h2>
+        <a class="btn btn-primary" asp-action="Create">+ Add Author</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-12 col-md-8">
+            <input class="form-control" name="q" value="@q" placeholder="Search author name..." />
+        </div>
+        <div class="col-12 col-md-4 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th style="width: 160px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model is null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="2" class="text-muted">No authors found.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>@a.Name</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary"
+                                   asp-action="Details"
+                                   asp-route-id="@a.Id">
+                                    View
+                                </a>
+                                <a class="btn btn-sm btn-outline-primary ms-1"
+                                   asp-action="Edit"
+                                   asp-route-id="@a.Id">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

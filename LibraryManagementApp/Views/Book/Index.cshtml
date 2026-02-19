@@ -1,0 +1,67 @@
+@model IEnumerable<BookDto>
+
+@{
+    ViewData["Title"] = "Books";
+    var q = Context.Request.Query["q"].ToString();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Books</h2>
+        <a class="btn btn-primary" asp-action="Create">+ Add Book</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-12 col-md-8">
+            <input class="form-control" name="q" value="@q" placeholder="Search by title / ISBN / genre..." />
+        </div>
+        <div class="col-12 col-md-4 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Authors</th>
+                    <th>ISBN</th>
+                    <th>Genre</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end">Copies</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model is null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-muted">No books found.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var b in Model)
+                    {
+                        <tr>
+                            <td>@b.Title</td>
+                            <td>
+                                @(b.Authors is null || b.Authors.Count == 0
+                                    ? "-"
+                                    : string.Join(", ", b.Authors.Select(a => a.Name)))
+                            </td>
+                            <td>@b.ISBN</td>
+                            <td>@b.Genre</td>
+                            <td class="text-end">@b.Price.ToString("0.00")</td>
+                            <td class="text-end">@b.NumberOfCopies</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@b.Id">View</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

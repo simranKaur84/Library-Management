@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryManagementApiEF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe9cdaef80fe8c9b203c5095104704e4ae6b20fe")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f0faab9411865cf6677455eec86b33eb2218e1e")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryManagementApiEF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryManagementApiEF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,5 @@
 public record UpdateBookDto(
-    string Title, 
+    int Id,
     string ISBN, 
     double Price,
     int NumberOfCopies,

@@ -1,5 +1,4 @@
-public record CreateBookDto
-(
+public record CreateBookDto(
     string Title,
     int AuthorId,
     string ISBN,

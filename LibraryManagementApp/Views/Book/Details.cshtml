@@ -1,0 +1,68 @@
+@model BookDto
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-1">@Model.Title</h2>
+            <div class="text-muted">
+                ISBN: <span class="fw-semibold">@Model.ISBN</span>
+            </div>
+        </div>
+
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-7">
+            <div class="border rounded-3 p-3 bg-white">
+                <h5 class="mb-3">Details</h5>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Genre</dt>
+                    <dd class="col-sm-8">@Model.Genre</dd>
+
+                    <dt class="col-sm-4">Price</dt>
+                    <dd class="col-sm-8">@Model.Price.ToString("0.00")</dd>
+
+                    <dt class="col-sm-4">Copies</dt>
+                    <dd class="col-sm-8">@Model.NumberOfCopies</dd>
+
+                    <dt class="col-sm-4">Edition</dt>
+                    <dd class="col-sm-8">@(!string.IsNullOrWhiteSpace(Model.Edition) ? Model.Edition : "-")</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="border rounded-3 p-3 bg-white">
+                <h5 class="mb-3">Authors</h5>
+
+                @if (Model.Authors is null || Model.Authors.Count == 0)
+                {
+                    <div class="text-muted">No authors linked to this book.</div>
+                }
+                else
+                {
+                    <ul class="list-group">
+                        @foreach (var a in Model.Authors)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>@a.Name</span>
+                                <a class="btn btn-sm btn-outline-primary"
+                                   asp-controller="Authors"
+                                   asp-action="Details"
+                                   asp-route-id="@a.Id">
+                                    View
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

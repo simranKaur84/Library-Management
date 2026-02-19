@@ -1,0 +1,77 @@
+@model IEnumerable<LibraryBranchDto>
+
+@{
+    ViewData["Title"] = "Library Branches";
+    var q = Context.Request.Query["q"].ToString();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Library Branches</h2>
+        <a class="btn btn-primary" asp-action="Create">+ Add Branch</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-12 col-md-8">
+            <input class="form-control" name="q" value="@q" placeholder="Search by branch name / city..." />
+        </div>
+        <div class="col-12 col-md-4 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th style="width: 180px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model is null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-muted">No branches found.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (LibraryBranchDto b in Model)
+                    {
+                        <tr>
+                            <td>@b.Name</td>
+                            <td>@(string.IsNullOrWhiteSpace(b.City) ? "-" : b.City)</td>
+                            <td>@(string.IsNullOrWhiteSpace(b.ContactNumber) ? "-" : b.ContactNumber)</td>
+                            <td>
+                                @if (b.IsBranchActive)
+                                {
+                                    <span class="badge bg-success">Open</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Closed</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary"
+                                   asp-action="Details"
+                                   asp-route-id="@b.Id">
+                                    View
+                                </a>
+                                <a class="btn btn-sm btn-outline-primary ms-1"
+                                   asp-action="Edit"
+                                   asp-route-id="@b.Id">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

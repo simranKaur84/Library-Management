@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 public class Author
 {
     [Required]
-    public int AuthorId { get; set; }
+    public int Id { get; set; }
     [Required]
-    public string AuthorName { get; set; }
+    public string Name { get; set; } = string.Empty;
     public string? Nationality { get; set; }
-
+    public ICollection<Book> Books { get; set; } = new List<Book>();
 }
