@@ -1,0 +1,41 @@
+@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Login";
+    var returnUrl = ViewData["ReturnUrl"]?.ToString();
+}
+
+<div class="w-100 d-flex justify-content-center">
+    <div class="card auth-card">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-2">Sign in</h2>
+                <p class="text-muted mb-0">Use a social account or continue with your own account</p>
+            </div>
+
+            <form asp-action="ExternalLogin" method="post" class="d-grid gap-3 mb-4">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+                <button type="submit" name="provider" value="Google" class="btn btn-danger btn-lg">
+                    Continue with Google
+                </button>
+
+                <button type="submit" name="provider" value="Facebook" class="btn btn-primary btn-lg">
+                    Continue with Facebook
+                </button>
+            </form>
+
+            <div class="text-center text-muted mb-3">or</div>
+
+            <div class="d-grid gap-2">
+                <a asp-controller="Account" asp-action="LocalLogin" class="btn btn-outline-dark btn-lg">
+                    Sign in with Email
+                </a>
+
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary btn-lg">
+                    Create a New Account
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

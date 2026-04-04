@@ -15,6 +15,14 @@ public class AuthorService : IAuthorService
         _logger = logger;
     }
 
+      public async Task<AuthorDto?> CreateAsync(CreateAuthorDto createAuthorDto, CancellationToken ct = default)
+    {
+        var created = await _api.PostAsync<CreateAuthorDto, AuthorDto>(ApiUrls.Authors.Create(), createAuthorDto, ct);
+        if (created is null)
+            _logger.LogWarning("Author create failed.");
+        return created;
+    }
+
     public async Task<List<AuthorDto>> GetAllAsync(CancellationToken ct = default)
     {
         var authors = await _api.GetAsync<List<AuthorDto>>(ApiUrls.Authors.Base, ct);
@@ -26,33 +34,19 @@ public class AuthorService : IAuthorService
         return await _api.GetAsync<AuthorDto>(ApiUrls.Authors.ById(id), ct);
     }
 
-    public async Task<AuthorDto?> CreateAsync(CreateAuthorDto dto, CancellationToken ct = default)
+    public async Task<AuthorDto?> UpdateAsync(int id, UpdateAuthorDto updateAuthorDto, CancellationToken ct = default)
     {
-        var created = await _api.PostAsync<CreateAuthorDto, AuthorDto>(ApiUrls.Authors.Base, dto, ct);
-
-        if (created is null)
-            _logger.LogWarning("Author create failed.");
-
-        return created;
-    }
-
-    public async Task<AuthorDto?> UpdateAsync(int id, UpdateAuthorDto dto, CancellationToken ct = default)
-    {
-        var updated = await _api.PutAsync<UpdateAuthorDto, AuthorDto>(ApiUrls.Authors.ById(id), dto, ct);
-
+        var updated = await _api.PutAsync<UpdateAuthorDto, AuthorDto>(ApiUrls.Authors.Update(), updateAuthorDto, ct);
         if (updated is null)
             _logger.LogWarning("Author update failed. Id={Id}", id);
-
         return updated;
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
     {
-        var ok = await _api.DeleteAsync(ApiUrls.Authors.ById(id), ct);
-
-        if (!ok)
+        var isDeleted = await _api.DeleteAsync(ApiUrls.Authors.Delete(id), ct);
+        if (isDeleted)
             _logger.LogWarning("Author delete failed. Id={Id}", id);
-
-        return ok;
+        return isDeleted;
     }
 }

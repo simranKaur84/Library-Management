@@ -1,3 +1,5 @@
+namespace LibraryManagementApp.Dtos.Customer;
+
 public record CreateCustomerDto(
     string FirstName,
     string LastName,

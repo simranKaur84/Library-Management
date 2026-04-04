@@ -1,3 +1,4 @@
+namespace LibraryManagementApp.Dtos.LibraryBranch;
 public record LibraryBranchDto(
     int Id,
     string Name,

@@ -1,57 +1,92 @@
-using LibraryManagementApp.Services.Author;
 using LibraryManagementApp.Helpers;
+using LibraryManagementApp.Services.Auth;
+using LibraryManagementApp.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using LibraryManagementApp.Services.Author;
+using LibraryManagementApp.Services.Book;
+using LibraryManagementApp.Services.Customer;
+using LibraryManagementApp.Services.LibraryBranch;
+using LibraryManagementApp.Services.Borrowing;
+using LibraryManagementApp.Services.User;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Logging.AddConsole();
 
-// register the services
-builder.Services.AddScoped<IAuthorService, AuthorService>();
-
-builder.Services.Configure<ApiOptions>(builder.Configuration.GetSection("Api"));
-
-builder.Services.AddHttpClient<IApiHelper, ApiHelper>((sp, http) =>
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
 {
-    var opts = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ApiOptions>>().Value;
-    http.BaseAddress = new Uri(opts.BaseUrl);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.IdleTimeout = TimeSpan.FromHours(2);
 });
 
-builder.Services.AddHttpClient<IApiHelper, ApiHelper>(http =>
+builder.Services.AddAuthentication(options =>
 {
-    http.BaseAddress = new Uri(builder.Configuration["Api:BaseUrl"]!);
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
+{
+    options.LoginPath = "/Account/LocalLogin";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+})
+.AddGoogle("Google", options =>
+{
+    options.ClientId = builder.Configuration["Authentication:Google:ClientId"]!;
+    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
+})
+.AddFacebook("Facebook", options =>
+{
+    options.AppId = builder.Configuration["Authentication:Facebook:AppId"]!;
+    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"]!;
+    options.CallbackPath = "/signin-facebook";
 });
 
-builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddAuthorization();
 
+var apiBaseUrl = builder.Configuration["Api:BaseUrl"]
+                 ?? throw new InvalidOperationException("Api:BaseUrl is not configured.");
+
+builder.Services.AddHttpClient<IApiHelper, ApiHelper>(client =>
+{
+    client.BaseAddress = new Uri(apiBaseUrl);
+});
+builder.Services.AddHttpClient<IBorrowingService, BorrowingService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5044/"); // replace with your real API URL
+});
+builder.Services.AddHttpClient<IUserService, UserService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5044/"); // use your real API URL
+});
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ILibraryBranchService, LibraryBranchService>();
 
 var app = builder.Build();
-var logger = app.Logger;
 
-// var logger  = app.Services.GetRequiredService<ILogger<Program>>();
-// logger.LogInformation("Application Started");
-// app.MapGet("/",()=> "Hello World !!");
-
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+
 app.UseRouting();
 
+app.UseSession();
+app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

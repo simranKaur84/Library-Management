@@ -1,55 +1,84 @@
 using LibraryManagementApiEF.Dtos.Author;
 using LibraryManagementApiEF.Services.Authors;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-[ApiController]
-[Route("api/authors")]
-public class AuthorController : ControllerBase
+namespace LibraryManagementApiEF.Controllers
 {
-    private readonly IAuthorService _authorService;
-    public AuthorController(IAuthorService authorService)
+    [ApiController]
+    [Route("api/authors")]
+    [Authorize]
+    public class AuthorController : ControllerBase
     {
-        _authorService = authorService;
-    }
+        private readonly IAuthorService _authorService;
 
-    [HttpPost]
-    [Route("create")]
-    public async Task<ActionResult<AuthorDto>> Create(CreateAuthorDto createAuthorDto)
-    {
-        if(string.IsNullOrWhiteSpace(createAuthorDto.Name))
-            return BadRequest(new {message = "Author Name is required"});
-        var result = await _authorService.CreateAsync(createAuthorDto);
-        return Ok(result);
-    }
+        public AuthorController(IAuthorService authorService)
+        {
+            _authorService = authorService;
+        }
 
-    [HttpGet]
-    [Route("get/{id}")]
-    public async Task<ActionResult<AuthorDto?>> GetAsync(int id)
-    {
-        if(id < 0)
-            return BadRequest(new {message = "Id cannot be negative"});
-        var result = await _authorService.GetAsync(id);
-        return Ok(result);
-    }
+        [HttpPost("create")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<AuthorDto>> Create(CreateAuthorDto createAuthorDto)
+        {
+            if (string.IsNullOrWhiteSpace(createAuthorDto.Name))
+                return BadRequest(new { message = "Author name is required" });
 
-    [HttpGet]
-    [Route("get")]
-    public async Task<ActionResult<List<AuthorDto>?>> GetAllAsync()
-    {
-        var allAuthors = await _authorService.GetAllAsync();
-        if(allAuthors == null)
-            return BadRequest(new {message = "Could not fetch any record"});
-        return Ok(allAuthors);
-    }
+            var result = await _authorService.CreateAsync(createAuthorDto);
+            if (result == null)
+                return BadRequest(new { message = "Could not create author" });
 
-    [HttpPut]
-    [Route("update")]
-    public async Task<ActionResult<AuthorDto?>> UpdateAsync(UpdateAuthorDto updateAuthorDto)
-    {
-        if(updateAuthorDto == null)
-            return BadRequest(new {message = "The entity cannot be null"});
-        var updatedAuthor = await _authorService.UpdateAsync(updateAuthorDto);
-        return Ok(updatedAuthor);
-    }
+            return Ok(result);
+        }
 
+        [HttpGet("{id}")]
+        [Authorize(Roles = "Admin,Customer")]
+        public async Task<ActionResult<AuthorDto?>> GetAsync(int id)
+        {
+            if (id <= 0)
+                return BadRequest(new { message = "Id must be greater than zero" });
+
+            var result = await _authorService.GetAsync(id);
+            if (result == null)
+                return NotFound(new { message = "Author not found" });
+
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin,Customer")]
+        public async Task<ActionResult<List<AuthorDto>?>> GetAllAsync()
+        {
+            var allAuthors = await _authorService.GetAllAsync();
+            return Ok(allAuthors ?? new List<AuthorDto>());
+        }
+
+        [HttpPut("update")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<AuthorDto?>> UpdateAsync(UpdateAuthorDto updateAuthorDto)
+        {
+            if (updateAuthorDto == null)
+                return BadRequest(new { message = "The entity cannot be null" });
+
+            var updatedAuthor = await _authorService.UpdateAsync(updateAuthorDto);
+            if (updatedAuthor == null)
+                return NotFound(new { message = "Author not found" });
+
+            return Ok(updatedAuthor);
+        }
+
+        [HttpDelete("delete/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult> DeleteAsync(int id)
+        {
+            if (id <= 0)
+                return BadRequest(new { message = "Id must be greater than zero" });
+
+            var deleted = await _authorService.DeleteAsync(id);
+            if (!deleted)
+                return NotFound(new { message = "Author not found" });
+
+            return Ok(new { message = "Author deleted successfully" });
+        }
+    }
 }

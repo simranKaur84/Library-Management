@@ -52,17 +52,17 @@
     },
     {
       "FilePath": "/Users/gursimrankaur/Library-Management/LibraryManagementApp/Views/Book/BookView.cshtml",
-      "TargetPath": "Views\\Book\\BookView.cshtml",
+      "TargetPath": "Views\\Books\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
       "FilePath": "/Users/gursimrankaur/Library-Management/LibraryManagementApp/Views/Author/AuthorView.cshtml",
-      "TargetPath": "Views\\Author\\AuthorView.cshtml",
+      "TargetPath": "Views\\Author\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
       "FilePath": "/Users/gursimrankaur/Library-Management/LibraryManagementApp/Views/Customer/CustomerView.cshtml",
-      "TargetPath": "Views\\Customer\\CustomerView.cshtml",
+      "TargetPath": "Views\\Customer\\Index.cshtml",
       "FileKind": "mvc"
     },
     {

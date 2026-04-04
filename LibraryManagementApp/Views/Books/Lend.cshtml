@@ -1,0 +1,24 @@
+@model LibraryManagementApp.Dtos.Borrowing.LendBookRequestDto
+
+<h2>Lend Book</h2>
+
+<div class="mb-3">
+    <strong>Book:</strong> @ViewBag.BookTitle
+</div>
+
+<form asp-action="Lend" method="post">
+    <input type="hidden" asp-for="BookId" />
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="AppUserId" class="form-label">Select User</label>
+        <select asp-for="AppUserId" class="form-select" asp-items="@(ViewBag.Users as IEnumerable<SelectListItem>)">
+            <option value="">-- Select User --</option>
+        </select>
+        <span asp-validation-for="AppUserId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Lend</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

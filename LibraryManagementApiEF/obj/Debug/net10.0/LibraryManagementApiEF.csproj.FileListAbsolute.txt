@@ -149,15 +149,6 @@
 /Users/gursimrankaur/Library Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.pdb
 /Users/gursimrankaur/Library Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.genruntimeconfig.cache
 /Users/gursimrankaur/Library Management/LibraryManagementApiEF/obj/Debug/net10.0/ref/LibraryManagementApiEF.dll
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.csproj.AssemblyReference.cache
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/rpswa.dswa.cache.json
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.GeneratedMSBuildEditorConfig.editorconfig
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.AssemblyInfoInputs.cache
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.AssemblyInfo.cs
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.csproj.CoreCompileInputs.cache
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.MvcApplicationPartsAssemblyInfo.cs
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.MvcApplicationPartsAssemblyInfo.cache
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.sourcelink.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/appsettings.Development.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/appsettings.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/LibraryManagementApiEF.staticwebassets.endpoints.json
@@ -171,6 +162,7 @@
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Azure.Core.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Azure.Identity.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Humanizer.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.Bcl.AsyncInterfaces.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll
@@ -326,6 +318,15 @@
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/runtimes/win-arm64/native/e_sqlite3.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/runtimes/win-x64/native/e_sqlite3.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/runtimes/win-x86/native/e_sqlite3.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.csproj.AssemblyReference.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.AssemblyInfoInputs.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.AssemblyInfo.cs
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.csproj.CoreCompileInputs.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.MvcApplicationPartsAssemblyInfo.cs
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.MvcApplicationPartsAssemblyInfo.cache
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.sourcelink.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/rjimswa.dswa.cache.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
@@ -341,3 +342,4 @@
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.pdb
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/LibraryManagementApiEF.genruntimeconfig.cache
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/obj/Debug/net10.0/ref/LibraryManagementApiEF.dll
+/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll

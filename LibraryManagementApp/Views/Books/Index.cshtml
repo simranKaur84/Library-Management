@@ -1,0 +1,67 @@
+@model IEnumerable<LibraryManagementApp.Dtos.Book.BookDto>
+
+<h2>Books List</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Number of Copies</th>
+            <th>Edition</th>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Actions</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@book.Genre</td>
+                <td>@book.Price</td>
+                <td>@book.NumberOfCopies</td>
+                <td>@book.Edition</td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        @if (book.NumberOfCopies > 0)
+                        {
+                            <a asp-controller="Books"
+                               asp-action="Lend"
+                               asp-route-id="@book.Id"
+                               class="btn btn-sm btn-warning">
+                                Lend
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Out of stock</span>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

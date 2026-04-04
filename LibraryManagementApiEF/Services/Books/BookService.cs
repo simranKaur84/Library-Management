@@ -1,97 +1,129 @@
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
-using LibraryManagementApiEF.Services.Books;
 using LibraryManagementApiEF.Dtos.Book;
-public class BookService : IBookService
+using LibraryManagementApiEF.Models;    
+namespace LibraryManagementApiEF.Services.Books
 {
-    private readonly IMapper _mapper;
-    private readonly AppDbContext _db;
-    private readonly ILogger<BookService> _logger;
-
-    public BookService(IMapper mapper,
-        AppDbContext db,
-        ILogger<BookService> logger)
+    public class BookService : IBookService
     {
-        _mapper = mapper;
-        _db = db;
-        _logger = logger;
-    }
+        private readonly IMapper _mapper;
+        private readonly AppDbContext _db;
+        private readonly ILogger<BookService> _logger;
 
-    public async Task<BookDto?> CreateAsync(CreateBookDto createBookDto)
-    {
-        try
+        public BookService(
+            IMapper mapper,
+            AppDbContext db,
+            ILogger<BookService> logger)
         {
-            var entity = _mapper.Map<Book>(createBookDto);
-            _db.Books.Add(entity);
-            await _db.SaveChangesAsync();
-            _logger.LogInformation("Book record created !!");
-            return _mapper.Map<BookDto>(entity); 
+            _mapper = mapper;
+            _db = db;
+            _logger = logger;
         }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-        }
-        return null;
-    }
 
-    public async Task<BookDto?> UpdateAsync(UpdateBookDto updateBookDto)
-    {
-        try
+        public async Task<BookDto?> CreateAsync(CreateBookDto createBookDto)
         {
-            var updateEntity = _mapper.Map<Book>(updateBookDto);
-            var existingBook = await _db.Books.FirstOrDefaultAsync(b => b.Id == updateEntity.Id);
-            if (existingBook == null)
+            try
             {
-                _logger.LogInformation("Book with Id {Id} not found", updateEntity.Id);
-                return null;  
-            }
-            _mapper.Map(updateBookDto, existingBook);
-            await _db.SaveChangesAsync();
-            _logger.LogInformation("Book updated!!");
-            return _mapper.Map<BookDto>(existingBook); 
-        }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-        }
-        return null;
-    }
+                var entity = _mapper.Map<Book>(createBookDto);
+                _db.Books.Add(entity);
+                await _db.SaveChangesAsync();
 
-    public async Task<BookDto?> GetAsync(int id)
-    {
-        try
-        {
-            var entity = await _db.Books.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
-            if( entity is null)
+                _logger.LogInformation("Book record created.");
+                return _mapper.Map<BookDto>(entity);
+            }
+            catch (Exception ex)
             {
-                _logger.LogInformation("Book is not found with the Id={id}",id);
+                _logger.LogError(ex, "Error creating book.");
+                return null;
             }
-            _logger.LogInformation("Book information is fetched with Id={id}", id);
-            return _mapper.Map<BookDto>(entity);
         }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-            _logger.LogError("Error fetching the book with id={id}", id);
-        }
-        return null;
-    }
 
-    public async Task<List<BookDto>?> GetAllAsync()
-    {
-        try
+        public async Task<BookDto?> UpdateAsync(int id, UpdateBookDto updateBookDto)
         {
-            var books = await _db.Books.AsNoTracking().ToListAsync();
-            _logger.LogInformation("Fetched all the books with count={Count}", books.Count);
-            return _mapper.Map<List<BookDto>>(books);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-            _logger.LogError("Error fetching the records of all the books.");
-        }
-        return null;
-    }
+            try
+            {
+                var existingBook = await _db.Books.FirstOrDefaultAsync(b => b.Id == id);
+                if (existingBook == null)
+                {
+                    _logger.LogInformation("Book with Id {Id} not found.", id);
+                    return null;
+                }
 
-    
+                _mapper.Map(updateBookDto, existingBook);
+                await _db.SaveChangesAsync();
+
+                _logger.LogInformation("Book updated. Id={Id}", id);
+                return _mapper.Map<BookDto>(existingBook);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating book with Id {Id}.", id);
+                return null;
+            }
+        }
+
+        public async Task<BookDto?> GetAsync(int id)
+        {
+            try
+            {
+                var entity = await _db.Books
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(x => x.Id == id);
+
+                if (entity == null)
+                {
+                    _logger.LogInformation("Book with Id {Id} not found.", id);
+                    return null;
+                }
+
+                return _mapper.Map<BookDto>(entity);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching book with Id {Id}.", id);
+                return null;
+            }
+        }
+
+        public async Task<List<BookDto>?> GetAllAsync()
+        {
+            try
+            {
+                var books = await _db.Books
+                    .AsNoTracking()
+                    .ToListAsync();
+
+                return _mapper.Map<List<BookDto>>(books);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching all books.");
+                return null;
+            }
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            try
+            {
+                var existingBook = await _db.Books.FirstOrDefaultAsync(b => b.Id == id);
+                if (existingBook == null)
+                {
+                    _logger.LogInformation("Book with Id {Id} not found.", id);
+                    return false;
+                }
+
+                _db.Books.Remove(existingBook);
+                await _db.SaveChangesAsync();
+
+                _logger.LogInformation("Book deleted. Id={Id}", id);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting book with Id {Id}.", id);
+                return false;
+            }
+        }
+    }
 }

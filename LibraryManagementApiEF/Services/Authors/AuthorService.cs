@@ -1,95 +1,123 @@
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
-using LibraryManagementApiEF.Services.Authors;
 using LibraryManagementApiEF.Dtos.Author;
-public class AuthorService : IAuthorService
+
+namespace LibraryManagementApiEF.Services.Authors
 {
-    private readonly IMapper _mapper;
-    private readonly AppDbContext _db;
-    private readonly ILogger<BookService> _logger;
-
-    public AuthorService(IMapper mapper,
-        AppDbContext db,
-        ILogger<BookService> logger)
+    public class AuthorService : IAuthorService
     {
-        _mapper = mapper;
-        _db = db;
-        _logger = logger;
-    }
+        private readonly IMapper _mapper;
+        private readonly AppDbContext _db;
+        private readonly ILogger<AuthorService> _logger;
 
-    public async Task<AuthorDto?> CreateAsync(CreateAuthorDto createAuthorDto)
-    {
-        try
+        public AuthorService(
+            IMapper mapper,
+            AppDbContext db,
+            ILogger<AuthorService> logger)
         {
-            var entity = _mapper.Map<Author>(createAuthorDto);
-            _db.Authors.Add(entity);
-            var book = await _db.SaveChangesAsync();
-            _logger.LogInformation("Author record created !!");
-            return _mapper.Map<AuthorDto>(entity); 
+            _mapper = mapper;
+            _db = db;
+            _logger = logger;
         }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-        }
-        return null;
-    }
 
-    public async Task<AuthorDto?> UpdateAsync(UpdateAuthorDto updateAuthorDto)
-    {
-        try
+        public async Task<AuthorDto?> CreateAsync(CreateAuthorDto createAuthorDto)
         {
-            var updateEntity = _mapper.Map<Author>(updateAuthorDto);
-            var existingAuthor = await _db.Authors.FirstOrDefaultAsync(b => b.Id == updateEntity.Id);
-            if (existingAuthor == null)
+            try
             {
-                _logger.LogInformation("Author with Id {Id} not found", updateEntity.Id);
-                return null;  
-            }
-            _mapper.Map(updateAuthorDto, existingAuthor);
-            await _db.SaveChangesAsync();
-            _logger.LogInformation("Author updated!!");
-            return _mapper.Map<AuthorDto>(existingAuthor); 
-        }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-        }
-        return null;
-    }
+                var entity = _mapper.Map<Author>(createAuthorDto);
+                _db.Authors.Add(entity);
+                await _db.SaveChangesAsync();
 
-    public async Task<AuthorDto?> GetAsync(int id)
-    {
-        try
-        {
-            var entity = await _db.Authors.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
-            if( entity is null)
+                _logger.LogInformation("Author record created.");
+                return _mapper.Map<AuthorDto>(entity);
+            }
+            catch (Exception ex)
             {
-                _logger.LogInformation("Author is not found with the Id={id}",id);
+                _logger.LogError(ex, "Error creating author.");
+                return null;
             }
-            _logger.LogInformation("Author information is fetched with Id={id}", id);
-            return _mapper.Map<AuthorDto>(entity);
         }
-        catch(Exception ex)
-        {
-            _logger.LogInformation(ex.Message);
-            _logger.LogError("Error fetching the author with id={id}", id);
-        }
-        return null;
-    }
 
-    public async Task<List<AuthorDto>?> GetAllAsync()
-    {
-        try
+        public async Task<AuthorDto?> UpdateAsync(UpdateAuthorDto updateAuthorDto)
         {
-            var authors = await _db.Authors.AsNoTracking().ToListAsync();
-            _logger.LogInformation("Fetched all the authors with count={Count}", authors.Count);
-            return _mapper.Map<List<AuthorDto>>(authors);
+            try
+            {
+                var existingAuthor = await _db.Authors.FirstOrDefaultAsync(a => a.Id == updateAuthorDto.Id);
+                if (existingAuthor == null)
+                {
+                    _logger.LogInformation("Author with Id {Id} not found.", updateAuthorDto.Id);
+                    return null;
+                }
+
+                _mapper.Map(updateAuthorDto, existingAuthor);
+                await _db.SaveChangesAsync();
+
+                _logger.LogInformation("Author updated.");
+                return _mapper.Map<AuthorDto>(existingAuthor);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating author with Id {Id}.", updateAuthorDto.Id);
+                return null;
+            }
         }
-        catch (Exception ex)
+
+        public async Task<AuthorDto?> GetAsync(int id)
         {
-            _logger.LogInformation(ex.Message);
-            _logger.LogError("Error fetching the records of all the authors.");
+            try
+            {
+                var entity = await _db.Authors.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
+                if (entity == null)
+                {
+                    _logger.LogInformation("Author with Id {Id} not found.", id);
+                    return null;
+                }
+
+                return _mapper.Map<AuthorDto>(entity);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching author with Id {Id}.", id);
+                return null;
+            }
         }
-        return null;
+
+        public async Task<List<AuthorDto>?> GetAllAsync()
+        {
+            try
+            {
+                var authors = await _db.Authors.AsNoTracking().ToListAsync();
+                return _mapper.Map<List<AuthorDto>>(authors);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching all authors.");
+                return null;
+            }
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            try
+            {
+                var existingAuthor = await _db.Authors.FirstOrDefaultAsync(a => a.Id == id);
+                if (existingAuthor == null)
+                {
+                    _logger.LogInformation("Author with Id {Id} not found.", id);
+                    return false;
+                }
+
+                _db.Authors.Remove(existingAuthor);
+                await _db.SaveChangesAsync();
+
+                _logger.LogInformation("Author deleted. Id={Id}", id);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting author with Id {Id}.", id);
+                return false;
+            }
+        }
     }
 }

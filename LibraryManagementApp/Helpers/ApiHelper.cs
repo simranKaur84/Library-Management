@@ -1,86 +1,205 @@
-using System.Net.Http.Json;
-using LibraryManagementApp.Helpers;
-public class ApiHelper : IApiHelper
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http;
+
+namespace LibraryManagementApp.Helpers
 {
-    private readonly HttpClient _http;
-    private readonly ILogger<ApiHelper> _logger;
-
-    public ApiHelper(HttpClient http, ILogger<ApiHelper> logger)
+    public class ApiHelper : IApiHelper
     {
-        _http = http;
-        _logger = logger;
-    }
+        private readonly HttpClient _httpClient;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger<ApiHelper> _logger;
+        private readonly JsonSerializerOptions _jsonOptions;
 
-    public async Task<T?> GetAsync<T>(string relativeUrl, CancellationToken ct = default)
-    {
-        try
+        public ApiHelper(
+            HttpClient httpClient,
+            IHttpContextAccessor httpContextAccessor,
+            ILogger<ApiHelper> logger)
         {
-            return await _http.GetFromJsonAsync<T>(relativeUrl, ct);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "GET failed: {Url}", relativeUrl);
-            return default;
-        }
-    }
+            _httpClient = httpClient;
+            _httpContextAccessor = httpContextAccessor;
+            _logger = logger;
 
-    public async Task<TResponse?> PostAsync<TRequest, TResponse>(string relativeUrl, TRequest body, CancellationToken ct = default)
-    {
-        try
-        {
-            var res = await _http.PostAsJsonAsync(relativeUrl, body, ct);
-            if (!res.IsSuccessStatusCode)
+            _jsonOptions = new JsonSerializerOptions
             {
-                _logger.LogWarning("POST failed: {Url} Status={Status}", relativeUrl, (int)res.StatusCode);
-                return default;
+                PropertyNameCaseInsensitive = true
+            };
+        }
+
+        private string? GetAccessToken()
+        {
+            var token =
+                _httpContextAccessor.HttpContext?.Session.GetString("AccessToken")
+                ?? _httpContextAccessor.HttpContext?.User?.FindFirst("AccessToken")?.Value;
+
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                _logger.LogWarning("No access token found in session or claims.");
+                return null;
             }
 
-            return await res.Content.ReadFromJsonAsync<TResponse>(cancellationToken: ct);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "POST failed: {Url}", relativeUrl);
-            return default;
-        }
-    }
+            var cleanToken = token.Trim().Trim('"');
 
-    public async Task<TResponse?> PutAsync<TRequest, TResponse>(string relativeUrl, TRequest body, CancellationToken ct = default)
-    {
-        try
-        {
-            var res = await _http.PutAsJsonAsync(relativeUrl, body, ct);
-            if (!res.IsSuccessStatusCode)
+            if (cleanToken.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
             {
-                _logger.LogWarning("PUT failed: {Url} Status={Status}", relativeUrl, (int)res.StatusCode);
-                return default;
+                cleanToken = cleanToken.Substring("Bearer ".Length).Trim();
             }
 
-            return await res.Content.ReadFromJsonAsync<TResponse>(cancellationToken: ct);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "PUT failed: {Url}", relativeUrl);
-            return default;
-        }
-    }
+            cleanToken = new string(cleanToken
+                .Where(c => !char.IsWhiteSpace(c) && !char.IsControl(c))
+                .ToArray());
 
-    public async Task<bool> DeleteAsync(string relativeUrl, CancellationToken ct = default)
-    {
-        try
+            _logger.LogInformation("RAW TOKEN = [{Token}]", cleanToken);
+            _logger.LogInformation("RAW TOKEN LENGTH = {Length}", cleanToken.Length);
+            _logger.LogInformation("TOKEN PART COUNT = {Count}", cleanToken.Split('.').Length);
+
+            return cleanToken;
+        }
+
+        public async Task<TResponse?> GetAsync<TResponse>(string url, CancellationToken ct = default)
         {
-            var res = await _http.DeleteAsync(relativeUrl, ct);
-            if (!res.IsSuccessStatusCode)
+            try
             {
-                _logger.LogWarning("DELETE failed: {Url} Status={Status}", relativeUrl, (int)res.StatusCode);
+                var token = GetAccessToken();
+
+                using var request = new HttpRequestMessage(HttpMethod.Get, url);
+
+                if (!string.IsNullOrWhiteSpace(token))
+                {
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    _logger.LogInformation("GET auth header set = {Header}", request.Headers.Authorization?.ToString());
+                }
+
+                _logger.LogInformation("GET {Url}", url);
+
+                var response = await _httpClient.SendAsync(request, ct);
+                var body = await response.Content.ReadAsStringAsync(ct);
+
+                _logger.LogInformation("GET {Url} -> {StatusCode}, Body: {Body}",
+                    url, response.StatusCode, body);
+
+                if (!response.IsSuccessStatusCode)
+                    return default;
+
+                return JsonSerializer.Deserialize<TResponse>(body, _jsonOptions);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "GET failed for {Url}", url);
+                return default;
+            }
+        }
+
+        public async Task<TResponse?> PostAsync<TRequest, TResponse>(
+            string url,
+            TRequest data,
+            CancellationToken ct = default)
+        {
+            try
+            {
+                var token = GetAccessToken();
+                var json = JsonSerializer.Serialize(data);
+
+                using var request = new HttpRequestMessage(HttpMethod.Post, url);
+
+                if (!string.IsNullOrWhiteSpace(token))
+                {
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    _logger.LogInformation("POST auth header set = {Header}", request.Headers.Authorization?.ToString());
+                }
+
+                request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                _logger.LogInformation("POST {Url} Payload: {Payload}", url, json);
+
+                var response = await _httpClient.SendAsync(request, ct);
+                var body = await response.Content.ReadAsStringAsync(ct);
+
+                _logger.LogInformation("POST {Url} -> {StatusCode}, Body: {Body}",
+                    url, response.StatusCode, body);
+
+                if (!response.IsSuccessStatusCode)
+                    return default;
+
+                return JsonSerializer.Deserialize<TResponse>(body, _jsonOptions);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "POST failed for {Url}", url);
+                return default;
+            }
+        }
+
+        public async Task<TResponse?> PutAsync<TRequest, TResponse>(
+            string url,
+            TRequest data,
+            CancellationToken ct = default)
+        {
+            try
+            {
+                var token = GetAccessToken();
+                var json = JsonSerializer.Serialize(data);
+
+                using var request = new HttpRequestMessage(HttpMethod.Put, url);
+
+                if (!string.IsNullOrWhiteSpace(token))
+                {
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    _logger.LogInformation("PUT auth header set = {Header}", request.Headers.Authorization?.ToString());
+                }
+
+                request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                _logger.LogInformation("PUT {Url} Payload: {Payload}", url, json);
+
+                var response = await _httpClient.SendAsync(request, ct);
+                var body = await response.Content.ReadAsStringAsync(ct);
+
+                _logger.LogInformation("PUT {Url} -> {StatusCode}, Body: {Body}",
+                    url, response.StatusCode, body);
+
+                if (!response.IsSuccessStatusCode)
+                    return default;
+
+                return JsonSerializer.Deserialize<TResponse>(body, _jsonOptions);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "PUT failed for {Url}", url);
+                return default;
+            }
+        }
+
+        public async Task<bool> DeleteAsync(string url, CancellationToken ct = default)
+        {
+            try
+            {
+                var token = GetAccessToken();
+
+                using var request = new HttpRequestMessage(HttpMethod.Delete, url);
+
+                if (!string.IsNullOrWhiteSpace(token))
+                {
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    _logger.LogInformation("DELETE auth header set = {Header}", request.Headers.Authorization?.ToString());
+                }
+
+                _logger.LogInformation("DELETE {Url}", url);
+
+                var response = await _httpClient.SendAsync(request, ct);
+                var body = await response.Content.ReadAsStringAsync(ct);
+
+                _logger.LogInformation("DELETE {Url} -> {StatusCode}, Body: {Body}",
+                    url, response.StatusCode, body);
+
+                return response.IsSuccessStatusCode;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "DELETE failed for {Url}", url);
                 return false;
             }
-
-            return true;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "DELETE failed: {Url}", relativeUrl);
-            return false;
         }
     }
 }

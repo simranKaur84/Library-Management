@@ -1,0 +1,50 @@
+@model LibraryManagementApp.Models.LoginViewModel
+
+@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Login";
+}
+
+<div class="w-100 d-flex justify-content-center">
+    <div class="card auth-card">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-2">Sign in with Email</h2>
+                <p class="text-muted mb-0">Enter your credentials to continue</p>
+            </div>
+
+            <form asp-action="LocalLogin" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control form-control-lg" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control form-control-lg" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-dark btn-lg">Login</button>
+                </div>
+
+                <div class="text-center">
+                    <span class="text-muted">Don’t have an account?</span>
+                    <a asp-controller="Account" asp-action="Register" class="text-decoration-none fw-semibold">
+                        Register
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

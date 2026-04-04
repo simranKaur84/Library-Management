@@ -1,3 +1,5 @@
+namespace LibraryManagementApiEF.Dtos.Book;
+
 public record CreateBookDto(
     string Title,
     int AuthorId,

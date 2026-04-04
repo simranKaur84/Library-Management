@@ -1,3 +1,5 @@
+namespace LibraryManagementApiEF.Dtos.Book;
+
 public record UpdateBookDto(
     int Id,
     string ISBN, 

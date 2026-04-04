@@ -1,0 +1,19 @@
+@model LibraryManagementApp.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container py-5">
+    <div class="alert alert-danger rounded-4 shadow-sm">
+        <h2>Something went wrong</h2>
+        <p>We hit an unexpected error while processing your request.</p>
+
+        @if (!string.IsNullOrEmpty(Model?.RequestId))
+        {
+            <p><strong>Request ID:</strong> @Model.RequestId</p>
+        }
+
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Go Home</a>
+    </div>
+</div>

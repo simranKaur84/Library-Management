@@ -1,24 +1,46 @@
+using LibraryManagementApiEF.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-public class AppDbContext : DbContext
+namespace LibraryManagementApiEF
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options)
-        : base(options) { }
-
-    public DbSet<Customer> Customers { get; set; }
-    public DbSet<Author> Authors { get; set; }
-    public DbSet<Book> Books { get; set; }
-    public DbSet<LibraryBranch> LibraryBranches { get; set; }
-
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<int>, int>
     {
-        base.OnModelCreating(modelBuilder);
-        modelBuilder.Entity<Book>()
-        .HasMany(b => b.Authors)
-        .WithMany(a => a.Books)
-        .UsingEntity(j => j.ToTable("BookAuthors"));
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Author> Authors => Set<Author>();
+        public DbSet<Book> Books => Set<Book>();
+        public DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<LibraryBranch> LibraryBranches => Set<LibraryBranch>();
+        public DbSet<Borrowing> Borrowings => Set<Borrowing>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Book>()
+                .HasMany(b => b.Authors)
+                .WithMany(a => a.Books)
+                .UsingEntity(j => j.ToTable("BookAuthors"));
+
+            modelBuilder.Entity<AppUser>()
+                .HasIndex(x => x.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<Borrowing>()
+                .HasOne(b => b.AppUser)
+                .WithMany(u => u.Borrowings)
+                .HasForeignKey(b => b.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Borrowing>()
+                .HasOne(b => b.Book)
+                .WithMany(bk => bk.Borrowings)
+                .HasForeignKey(b => b.BookId)
+                .OnDelete(DeleteBehavior.Cascade);
+        }
     }
 }
-
-

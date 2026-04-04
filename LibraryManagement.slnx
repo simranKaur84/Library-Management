@@ -1,8 +1,6 @@
 <Solution>
-  <Folder Name="/LibraryManagementApi/">
-    <Project Path="LibraryManagementApi/CodeL3/CodeL3.csproj" />
-    <Project Path="LibraryManagementApi/LibraryManagementApi/LibraryManagementApi.csproj" />
-  </Folder>
+  <Project Path="LibraryApp.IntegrationTests/LibraryApp.IntegrationTests.csproj" />
+  <Project Path="LibraryApp.UnitTests/LibraryApp.UnitTests.csproj" />
   <Project Path="LibraryManagementApiEF/LibraryManagementApiEF.csproj" />
   <Project Path="LibraryManagementApp/LibraryManagementApp.csproj" />
 </Solution>

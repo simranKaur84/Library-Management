@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LibraryManagementApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-page-bg">
+
+    <div class="container-fluid min-vh-100 d-flex flex-column">
+        <div class="text-center pt-5">
+            <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                <h1 class="auth-brand mb-2">LibraryManagementApp</h1>
+            </a>
+            <p class="text-muted auth-subtitle">
+                Your smart space to manage books, authors, customers, and branches
+            </p>
+        </div>
+
+        <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

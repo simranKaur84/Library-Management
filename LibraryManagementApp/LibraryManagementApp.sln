@@ -1,19 +1,60 @@
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagementApp", "LibraryManagementApp.csproj", "{A6FF3220-7072-8194-9F03-DDF0E12CD253}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagementApp.UnitTests", "LibraryManagementApp.UnitTests\LibraryManagementApp.UnitTests.csproj", "{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagementApp.IntegrationTests", "LibraryManagementApp.IntegrationTests\LibraryManagementApp.IntegrationTests.csproj", "{CC605989-8228-4D42-AD07-E0B34018DE06}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|x64.Build.0 = Debug|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Debug|x86.Build.0 = Debug|Any CPU
 		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|x64.ActiveCfg = Release|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|x64.Build.0 = Release|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|x86.ActiveCfg = Release|Any CPU
+		{A6FF3220-7072-8194-9F03-DDF0E12CD253}.Release|x86.Build.0 = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|x64.Build.0 = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Debug|x86.Build.0 = Debug|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|x64.ActiveCfg = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|x64.Build.0 = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|x86.ActiveCfg = Release|Any CPU
+		{F4F7ABE6-D415-4F89-8BBE-D91631BBEFF9}.Release|x86.Build.0 = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|x64.Build.0 = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Debug|x86.Build.0 = Debug|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|x64.ActiveCfg = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|x64.Build.0 = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|x86.ActiveCfg = Release|Any CPU
+		{CC605989-8228-4D42-AD07-E0B34018DE06}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

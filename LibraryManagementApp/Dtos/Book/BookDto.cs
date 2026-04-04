@@ -1,5 +1,5 @@
 using LibraryManagementApp.Dtos.Author;
-
+namespace LibraryManagementApp.Dtos.Book;
 public record BookDto
 (
     int Id,

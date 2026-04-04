@@ -43,11 +43,13 @@
                             <td>@a.Name</td>
                             <td class="text-end">
                                 <a class="btn btn-sm btn-outline-secondary"
+                                   asp-controller="Author"
                                    asp-action="Details"
                                    asp-route-id="@a.Id">
                                     View
                                 </a>
                                 <a class="btn btn-sm btn-outline-primary ms-1"
+                                   asp-controller="Author"
                                    asp-action="Edit"
                                    asp-route-id="@a.Id">
                                     Edit

@@ -1,3 +1,5 @@
+namespace LibraryManagementApp.Dtos.Customer;
+
 public record CustomerDto(
     int Id,
     string FirstName,
