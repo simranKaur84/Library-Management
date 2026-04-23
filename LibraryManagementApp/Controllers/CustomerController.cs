@@ -1,20 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using LibraryManagementApp.Dtos.Customer;
 using LibraryManagementApp.Services.Customer;
+using LibraryManagementApp.Services.Borrowing;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace LibraryManagementApp.Controllers
 {
     [Authorize]
-    [Route("customers")]
+    [Route("Customer")]
     public class CustomerController : Controller
     {
         private readonly ICustomerService _customerService;
+        private readonly IBorrowingService _borrowingService; 
 
-        // Inject ICustomerService to make API calls
-        public CustomerController(ICustomerService customerService)
+        public CustomerController(
+            ICustomerService customerService,
+            IBorrowingService borrowingService) 
         {
             _customerService = customerService;
+            _borrowingService = borrowingService; 
         }
 
         [HttpGet("create")]
@@ -23,7 +28,6 @@ namespace LibraryManagementApp.Controllers
             return View();
         }
 
-        // Handle create customer action
         [HttpPost("create")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateCustomerDto createCustomerDto)
@@ -41,7 +45,6 @@ namespace LibraryManagementApp.Controllers
             return RedirectToAction("Index", "Customer");
         }
 
-        // Get details of a single customer
         [HttpGet("{id}")]
         public async Task<IActionResult> Details(int id)
         {
@@ -52,7 +55,6 @@ namespace LibraryManagementApp.Controllers
             return View(customer);
         }
 
-        // Update customer details
         [HttpGet("{id}/edit")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -68,7 +70,6 @@ namespace LibraryManagementApp.Controllers
             return View(updateCustomerDto);
         }
 
-        // Post the updated customer
         [HttpPost("{id}/edit")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, UpdateCustomerDto updateCustomerDto)
@@ -86,7 +87,6 @@ namespace LibraryManagementApp.Controllers
             return RedirectToAction("Index");
         }
 
-        // Delete customer
         [HttpPost("{id}/delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -101,13 +101,27 @@ namespace LibraryManagementApp.Controllers
             return RedirectToAction("Index");
         }
 
-        // Display all customers - action for Index
-        [HttpGet]
-        [Route("allcustomers")]
+        [HttpGet("allcustomers")]
         public async Task<IActionResult> Index()
         {
             var customers = await _customerService.GetAllAsync();
             return View(customers);
+        }
+
+         
+        [HttpGet("MyBorrowedBooks")]
+        [Authorize(Roles = "Customer")]
+        public async Task<IActionResult> MyBorrowedBooks()
+        {
+            // Get the logged-in user's ID from their cookie claims
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrWhiteSpace(userIdStr) || !int.TryParse(userIdStr, out var userId))
+                return RedirectToAction("LocalLogin", "Account");
+
+            var books = await _borrowingService.GetMyBorrowedBooksAsync(userId);
+
+            return View("MyBorrowedBooks", books ?? new List<LibraryManagementApp.Dtos.Borrowing.BorrowedBookDto>());
         }
     }
 }

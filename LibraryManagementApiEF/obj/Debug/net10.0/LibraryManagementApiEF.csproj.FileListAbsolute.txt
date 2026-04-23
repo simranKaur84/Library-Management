@@ -163,7 +163,6 @@
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Azure.Identity.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Humanizer.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
-/Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.Bcl.AsyncInterfaces.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll
 /Users/gursimrankaur/Library-Management/LibraryManagementApiEF/bin/Debug/net10.0/Microsoft.Build.Framework.dll

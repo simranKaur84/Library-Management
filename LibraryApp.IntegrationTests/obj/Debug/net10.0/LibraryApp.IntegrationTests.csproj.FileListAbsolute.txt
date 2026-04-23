@@ -303,7 +303,6 @@
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.AspNetCore.Mvc.Testing.dll
-/Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.AspNetCore.TestHost.dll
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.Bcl.AsyncInterfaces.dll
 /Users/gursimrankaur/Library-Management/LibraryApp.IntegrationTests/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll

@@ -43,4 +43,19 @@ public class AuthService : IAuthService
 
         return result;
     }
+
+    public async Task<AuthResponseDto?> ExternalLoginAsync(ExternalLoginDto dto, CancellationToken ct = default)
+    {
+        var url = ApiUrls.Auth.ExternalLogin();
+        _logger.LogInformation("MVC calling API external login: {Url} for {Email}", url, dto.Email);
+
+        var result = await _apiHelper.PostAsync<ExternalLoginDto, AuthResponseDto>(url, dto, ct);
+
+        if (result == null)
+            _logger.LogWarning("External login failed for email: {Email}", dto.Email);
+        else
+            _logger.LogInformation("External login success for email: {Email}", result.Email);
+
+        return result;
+    }
 }

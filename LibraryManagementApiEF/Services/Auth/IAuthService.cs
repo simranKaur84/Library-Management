@@ -6,5 +6,6 @@ namespace LibraryManagementApiEF.Services.Auth
     {
         Task<AuthResponseDto?> RegisterAsync(RegisterDto dto);
         Task<AuthResponseDto?> LoginAsync(LoginDto dto);
+        Task<AuthResponseDto?> ExternalLoginAsync(ExternalLoginDto dto); 
     }
 }

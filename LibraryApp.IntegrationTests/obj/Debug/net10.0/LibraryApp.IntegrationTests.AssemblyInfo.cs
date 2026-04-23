@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryApp.IntegrationTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5af08b2bffa56c3c8dbbc364ff7813112d1af52d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c6caa039a66c16409f3550a3f1259a58c1fe4df")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryApp.IntegrationTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryApp.IntegrationTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

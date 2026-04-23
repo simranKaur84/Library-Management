@@ -8,15 +8,18 @@ namespace LibraryManagementApiEF.Services.Auth
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly RoleManager<IdentityRole<int>> _roleManager; // ✅ Added
         private readonly ITokenService _tokenService;
 
         public AuthService(
             UserManager<AppUser> userManager,
             SignInManager<AppUser> signInManager,
+            RoleManager<IdentityRole<int>> roleManager, // ✅ Added
             ITokenService tokenService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _roleManager = roleManager; // ✅ Added
             _tokenService = tokenService;
         }
 
@@ -65,6 +68,57 @@ namespace LibraryManagementApiEF.Services.Auth
             if (!passwordResult.Succeeded)
                 return null;
 
+            var roles = (await _userManager.GetRolesAsync(user)).ToList();
+            var token = _tokenService.CreateToken(user, roles, out var expiresAtUtc);
+
+            return new AuthResponseDto(
+                user.Id,
+                user.Name,
+                user.Email ?? string.Empty,
+                roles.FirstOrDefault() ?? "Customer",
+                token,
+                expiresAtUtc
+            );
+        }
+
+        public async Task<AuthResponseDto?> ExternalLoginAsync(ExternalLoginDto dto)
+        {
+            // 1. Find or create the user
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+
+            if (user == null)
+            {
+                // First time logging in via Google/Facebook — create the account
+                user = new AppUser
+                {
+                    Name = dto.Name,
+                    UserName = dto.Email,
+                    Email = dto.Email,
+                    EmailConfirmed = true, // trusted — came from OAuth provider
+                    IsActive = true
+                };
+
+                var createResult = await _userManager.CreateAsync(user);
+                if (!createResult.Succeeded)
+                    return null;
+
+                // Link the external provider so duplicate accounts aren't created
+                await _userManager.AddLoginAsync(user, new UserLoginInfo(
+                    dto.Provider,
+                    dto.Email,
+                    dto.Provider
+                ));
+            }
+
+            // 2. Ensure the Customer role exists
+            if (!await _roleManager.RoleExistsAsync("Customer"))
+                await _roleManager.CreateAsync(new IdentityRole<int>("Customer"));
+
+            // 3. Assign Customer role if not already assigned
+            if (!await _userManager.IsInRoleAsync(user, "Customer"))
+                await _userManager.AddToRoleAsync(user, "Customer");
+
+            // 4. Generate JWT exactly like Login/Register do
             var roles = (await _userManager.GetRolesAsync(user)).ToList();
             var token = _tokenService.CreateToken(user, roles, out var expiresAtUtc);
 

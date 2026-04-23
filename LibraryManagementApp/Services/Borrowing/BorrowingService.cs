@@ -66,5 +66,10 @@ namespace LibraryManagementApp.Services.Borrowing
             return JsonSerializer.Deserialize<List<BorrowedBookDto>>(json, _jsonOptions)
                    ?? new List<BorrowedBookDto>();
         }
+
+        public async Task<List<BorrowedBookDto>> GetMyBorrowedBooksAsync(int userId)
+        {
+            return await GetBorrowedBooksForUserAsync(userId);
+        }
     }
 }

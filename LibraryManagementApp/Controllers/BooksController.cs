@@ -36,6 +36,33 @@ namespace LibraryManagementApp.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create(CreateBookDto dto)
+        {
+            if (!ModelState.IsValid)
+                return View(dto);
+
+            var result = await _bookService.CreateAsync(dto);
+
+            if (result == null)
+            {
+                ModelState.AddModelError(string.Empty, "Could not create book.");
+                return View(dto);
+            }
+
+            TempData["Success"] = "Book created successfully.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Lend(int id)
         {
             var book = await _bookService.GetAsync(id);
@@ -59,6 +86,7 @@ namespace LibraryManagementApp.Controllers
                 BookId = id
             });
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]

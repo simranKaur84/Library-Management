@@ -43,7 +43,7 @@ namespace LibraryManagementApiEF.Controllers
 
             var result = await _bookService.GetAsync(id);
             if (result == null)
-                return NotFound(new { message = "Book not found" });
+                return NotFound(new { message = $"Book with id {id} was not found" });
 
             return Ok(result);
         }
@@ -68,7 +68,7 @@ namespace LibraryManagementApiEF.Controllers
 
             var updatedBook = await _bookService.UpdateAsync(id, updateBookDto);
             if (updatedBook == null)
-                return NotFound(new { message = "Book not found" });
+                return NotFound(new { message = $"Book with id {id} was not found" });
 
             return Ok(updatedBook);
         }
@@ -82,7 +82,7 @@ namespace LibraryManagementApiEF.Controllers
 
             var deleted = await _bookService.DeleteAsync(id);
             if (!deleted)
-                return NotFound(new { message = "Book not found" });
+                return NotFound(new { message = $"Book with id {id} was not found" });
 
             return Ok(new { message = "Book deleted successfully" });
         }

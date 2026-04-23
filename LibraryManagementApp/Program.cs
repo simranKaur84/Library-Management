@@ -24,25 +24,31 @@ builder.Services.AddSession(options =>
 
 builder.Services.AddAuthentication(options =>
 {
-    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-    options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultScheme          = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultSignInScheme    = CookieAuthenticationDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
 })
 .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
 {
-    options.LoginPath = "/Account/LocalLogin";
+    options.LoginPath        = "/Account/LocalLogin";
     options.AccessDeniedPath = "/Account/AccessDenied";
+})
+.AddCookie("External", options =>
+{
+    options.Cookie.Name = ".External";
 })
 .AddGoogle("Google", options =>
 {
-    options.ClientId = builder.Configuration["Authentication:Google:ClientId"]!;
+    options.ClientId     = builder.Configuration["Authentication:Google:ClientId"]!;
     options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
+    options.SignInScheme = "External";
 })
 .AddFacebook("Facebook", options =>
 {
-    options.AppId = builder.Configuration["Authentication:Facebook:AppId"]!;
-    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"]!;
+    options.AppId        = builder.Configuration["Authentication:Facebook:AppId"]!;
+    options.AppSecret    = builder.Configuration["Authentication:Facebook:AppSecret"]!;
     options.CallbackPath = "/signin-facebook";
+    options.SignInScheme = "External";
 });
 
 builder.Services.AddAuthorization();
@@ -56,12 +62,13 @@ builder.Services.AddHttpClient<IApiHelper, ApiHelper>(client =>
 });
 builder.Services.AddHttpClient<IBorrowingService, BorrowingService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5044/"); // replace with your real API URL
+    client.BaseAddress = new Uri("http://localhost:5044/");
 });
 builder.Services.AddHttpClient<IUserService, UserService>(client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5044/"); // use your real API URL
+    client.BaseAddress = new Uri("http://localhost:5044/");
 });
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<IBookService, BookService>();
@@ -76,11 +83,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+
+app.UseStatusCodePagesWithReExecute("/Home/Error");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
